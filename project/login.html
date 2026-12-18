@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Đăng nhập - 財 神 8888</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">財 神 8888</a>
+    <a href="register.html" class="nav-register">Đăng ký</a>
+</header>
+
+<main class="auth-container">
+    <div class="auth-box">
+        <h1>Chào mừng trở lại</h1>
+        <p class="subtitle">Đăng nhập vào tài khoản của bạn</p>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail"
+                placeholder="Nhập email của bạn" required>
+
+            <label>Mật khẩu</label>
+            <input type="password" id="loginPassword"
+                placeholder="Nhập mật khẩu" required>
+
+            <div class="forgot">
+                <a href="#">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Đăng nhập
+            </button>
+        </form>
+
+        <div class="divider">Hoặc</div>
+
+        <p class="switch">
+            Chưa có tài khoản?
+            <a href="register.html">Đăng ký ngay</a>
+        </p>
+    </div>
+</main>
+
+<script src="auth.js"></script>
+</body>
+</html>

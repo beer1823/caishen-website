@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang tài khoản</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101820;
+            color: white;
+        }
+
+        header {
+            background: #080808;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #1c2935;
+            border-radius: 12px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #20a45a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #168447;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>GAOSHANG</h2>
+    <span id="username"></span>
+</header>
+
+<div class="container">
+    <h1>Chào mừng bạn đến với tài khoản!</h1>
+
+    <h3>Thông tin người dùng</h3>
+
+    <p>Tên đăng nhập:
+        <span id="user"></span>
+    </p>
+
+    <p>Trạng thái: Đã đăng nhập</p>
+
+    <button onclick="logout()">Đăng xuất</button>
+</div>
+
+<script>
+    // Kiểm tra đăng nhập
+    const currentUser = JSON.parse(
+        sessionStorage.getItem("currentUser") || "null"
+    );
+
+    // Nếu chưa đăng nhập thì quay về login
+    if (!currentUser) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("username").textContent =
+            "Xin chào, " + currentUser.name;
+
+        document.getElementById("user").textContent =
+            currentUser.name;
+    }
+
+    // Đăng xuất
+    function logout() {
+        sessionStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

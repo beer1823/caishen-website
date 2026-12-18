@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - 財 神 8888</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">財 神 8888</a>
+
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="login.html" class="nav-register">Đăng nhập</a>
+    </nav>
+</header>
+
+<main class="auth-container">
+    <div class="auth-box">
+
+        <h1>Tạo tài khoản</h1>
+        <p class="subtitle">
+            Tham gia nền tảng giao dịch tài sản số
+        </p>
+
+        <form id="registerForm">
+
+            <label>Họ và tên</label>
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Nhập họ và tên"
+                required
+            >
+
+            <label>Email</label>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Nhập email"
+                required
+            >
+
+            <label>Mật khẩu</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Tối thiểu 8 ký tự"
+                minlength="8"
+                required
+            >
+
+            <label>Xác nhận mật khẩu</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Nhập lại mật khẩu"
+                required
+            >
+
+            <div class="terms">
+                <input
+                    type="checkbox"
+                    id="agreeTerms"
+                    required
+                >
+                <span>Tôi đồng ý với điều khoản sử dụng</span>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Đăng ký
+            </button>
+
+        </form>
+
+        <div class="divider">Hoặc</div>
+
+        <p class="switch">
+            Đã có tài khoản?
+            <a href="login.html">Đăng nhập</a>
+        </p>
+
+    </div>
+</main>
+
+<script src="auth.js"></script>
+
+</body>
+</html>

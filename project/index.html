@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財 神 8888 - Digital Asset Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+header {
+    height: 44px;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: white;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.register-small {
+    border: 1px solid white;
+    border-radius: 20px;
+    padding: 5px 10px;
+}
+
+.menu {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* MAIN */
+.container {
+    max-width: 1068px;
+    min-height: calc(100vh - 44px);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 20px;
+    gap: 50px;
+}
+
+/* LEFT CONTENT */
+.left {
+    flex: 1;
+    max-width: 440px;
+}
+
+.left h1 {
+    font-size: 44px;
+    line-height: 1.32;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.left p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 40px;
+    padding: 19px 25px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-white {
+    background: white;
+    color: black;
+}
+
+.btn-dark {
+    background: #171717;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: .85;
+}
+
+/* PARTNERS */
+.partners {
+    margin-top: 75px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.partner {
+    font-weight: 800;
+    font-size: 17px;
+    text-align: center;
+    line-height: 1;
+}
+
+/* PHONE */
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.phone {
+    width: 286px;
+    height: 595px;
+    border: 1px solid #aaa;
+    border-radius: 43px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+.balance-title {
+    font-size: 10px;
+    color: #999;
+    margin-top: 28px;
+}
+
+.balance {
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.balance span {
+    font-size: 11px;
+}
+
+.profit {
+    font-size: 10px;
+    color: #baff00;
+    margin-top: 8px;
+}
+
+.chart {
+    position: absolute;
+    top: 72px;
+    right: 25px;
+    color: #c0ff00;
+    font-size: 24px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.action {
+    text-align: center;
+    font-size: 9px;
+}
+
+.action-icon {
+    background: #c4ff16;
+    color: black;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin: auto auto 7px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 29px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.allocation {
+    display: flex;
+    gap: 4px;
+    margin-top: 21px;
+}
+
+.allocation div {
+    height: 5px;
+    border-radius: 5px;
+}
+
+.purple {
+    background: #675bff;
+    flex: 4;
+}
+
+.orange {
+    background: #ffb51b;
+    flex: 2;
+}
+
+.green {
+    background: #b8f500;
+    flex: 2;
+}
+
+.asset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 21px;
+    font-size: 11px;
+}
+
+.asset-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.asset-section {
+    margin-top: 45px;
+}
+
+.asset-subtitle {
+    color: #aaa;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 59px;
+    border-top: 1px solid #333;
+    background: #050505;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-item {
+    color: #888;
+    text-align: center;
+    font-size: 9px;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: white;
+}
+
+/* SUPPORT BUTTON */
+.support {
+    position: fixed;
+    bottom: 18px;
+    right: 20px;
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: #c2ff18;
+    color: black;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    header {
+        padding: 0 15px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .container {
+        flex-direction: column;
+        padding: 65px 25px 40px;
+        gap: 60px;
+    }
+
+    .left {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .left h1 {
+        font-size: 36px;
+    }
+
+    .left p {
+        font-size: 16px;
+    }
+
+    .partners {
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 55px;
+    }
+
+    .partner {
+        font-size: 13px;
+    }
+
+    .phone {
+        transform: scale(.95);
+        transform-origin: top center;
+    }
+}
+
+@media(max-width: 380px) {
+    .left h1 {
+        font-size: 31px;
+    }
+
+    .btn {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+
+    .phone {
+        transform: scale(.88);
+        margin-bottom: -70px;
+    }
+}
+
+/* MENU 3 GẠCH */
+
+.menu {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    background: #000;
+    color: white;
+    z-index: 9999;
+    padding: 55px 24px 30px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: .25s ease;
+}
+
+.mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* PHẦN ĐĂNG NHẬP */
+
+.menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.menu-auth {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-auth a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu-register {
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 5px 10px;
+}
+
+.close-menu {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* DANH SÁCH MENU */
+
+.menu-list {
+    width: 100%;
+}
+
+.menu-list details {
+    border: none;
+    margin-bottom: 0;
+}
+
+.menu-list summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 17px 0;
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-list summary::after {
+    content: "⌄";
+    color: #888;
+    font-size: 17px;
+    transition: .2s;
+}
+
+.menu-list details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 12px 15px;
+    gap: 17px;
+}
+
+.submenu a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.submenu a:hover {
+    color: white;
+}
+
+/* NÚT TẢI ỨNG DỤNG */
+
+.download-app {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 35px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 35px;
+    flex-shrink: 0;
+}
+
+.download-app:hover {
+    background: #333;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    .header-right > a {
+        display: none;
+    }
+
+    .mobile-menu {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">財 神 8888</div>
+
+    <div class="header-right">
+        <a href="index.html">Trang chủ</a>
+        <a href="login.html">Đăng nhập</a>
+        <a href="register.html" class="register-small">Đăng ký</a>
+
+        <button class="menu" onclick="toggleMenu()" aria-label="Mở menu">
+            ☰
+        </button>
+    </div>
+</header>
+<div id="mobileMenu" class="mobile-menu">
+
+    <div class="menu-top">
+        <div class="menu-auth">
+            <a href="register.html" class="menu-register">Đăng ký</a>
+            <a href="login.html">Đăng nhập</a>
+        </div>
+
+        <button class="close-menu" onclick="toggleMenu()">×</button>
+    </div>
+
+    <div class="menu-list">
+
+        <details>
+            <summary>Mua tiền điện tử</summary>
+            <div class="submenu">
+                <a href="#">Mua crypto</a>
+                <a href="#">Giao dịch P2P</a>
+                <a href="#">Chuyển đổi tiền điện tử</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Buôn bán</summary>
+            <div class="submenu">
+                <a href="#">Giao dịch Spot</a>
+                <a href="#">Giao dịch Futures</a>
+                <a href="#">Thị trường</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Phát triển</summary>
+            <div class="submenu">
+                <a href="#">Web3</a>
+                <a href="#">Blockchain</a>
+                <a href="#">Công nghệ</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Thể chế</summary>
+            <div class="submenu">
+                <a href="#">Giải pháp tổ chức</a>
+                <a href="#">Dịch vụ doanh nghiệp</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Học hỏi</summary>
+            <div class="submenu">
+                <a href="#">Trung tâm kiến thức</a>
+                <a href="#">Hướng dẫn giao dịch</a>
+                <a href="#">Tin tức</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Hơn</summary>
+            <div class="submenu">
+                <a href="#">Giới thiệu</a>
+                <a href="#">Liên hệ</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Ủng hộ</summary>
+            <div class="submenu">
+                <a href="#">Trung tâm hỗ trợ</a>
+                <a href="#">Câu hỏi thường gặp</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>⚙ Tùy chọn</summary>
+            <div class="submenu">
+                <a href="#">Ngôn ngữ</a>
+                <a href="#">Cài đặt</a>
+            </div>
+        </details>
+
+    </div>
+
+    <a href="#" class="download-app">
+        Tải ứng dụng 財 神 8888
+    </a>
+
+</div>
+
+<main class="container">
+
+    <section class="left">
+
+        <h1>
+            Nền Tảng Giao Dịch<br>
+            Tài Sản Số Thế<br>
+            Hệ Mới
+        </h1>
+
+        <p>
+            Tham gia 財神8888 ngay hôm nay để hưởng phí
+            thấp và bảo mật tối ưu.
+        </p>
+
+        <div class="buttons">
+            <a href="register.html" class="btn btn-white">
+    Đăng ký
+</a>
+            <button class="btn btn-dark" onclick="downloadApp()">
+                Tải ứng dụng
+            </button>
+        </div>
+
+        <div class="partners">
+            <div class="partner">
+                TRI<br>FESTIVAL
+            </div>
+
+            <div class="partner">
+                〽 McLaren
+                <small style="display:block;font-size:7px;margin-top:5px">
+                    FORMULA 1 TEAM
+                </small>
+            </div>
+
+            <div class="partner" style="font-size:24px">
+                ◉
+                <small style="display:block;font-size:9px">
+                    CLUB
+                </small>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="right">
+
+        <div class="phone">
+
+            <div class="balance-title">
+                Est total value ◉
+            </div>
+
+            <div class="balance">
+                18,902.50 <span>USD⌄</span>
+            </div>
+
+            <div class="profit">
+                Today +$24,821 (+3.04%) ›
+            </div>
+
+            <div class="chart">⌁⌁⌁</div>
+
+            <div class="actions">
+                <div class="action">
+                    <div class="action-icon">⇩</div>
+                    Deposit
+                </div>
+
+                <div class="action">
+                    <div class="action-icon">⇧</div>
+                    Withdraw
+                </div>
+
+                <div class="action">
+                    <div class="action-icon">⇄</div>
+                    Transfer
+                </div>
+
+                <div class="action">
+                    <div class="action-icon">▣</div>
+                    History
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span>Allocation</span>
+                <span>⌃</span>
+            </div>
+
+            <div class="allocation">
+                <div class="purple"></div>
+                <div class="orange"></div>
+                <div class="green"></div>
+            </div>
+
+            <div class="asset-row">
+                <div class="asset-name">
+                    <div class="dot" style="background:#675bff"></div>
+                    Funding
+                </div>
+                <span>$5,437.20　›</span>
+            </div>
+
+            <div class="asset-row">
+                <div class="asset-name">
+                    <div class="dot" style="background:#ffb51b"></div>
+                    Trading
+                </div>
+                <span>$9,812.55　›</span>
+            </div>
+
+            <div class="asset-row">
+                <div class="asset-name">
+                    <div class="dot" style="background:#b8f500"></div>
+                    Earn
+                </div>
+                <span>$3,652.75　›</span>
+            </div>
+
+            <div class="section-title asset-section">
+                <span>Assets</span>
+                <span>☷</span>
+            </div>
+
+            <div style="font-size:11px;font-weight:bold;margin-top:25px">
+                Cash
+            </div>
+
+            <div class="asset-subtitle">
+                Name <span style="float:right">Balance</span>
+            </div>
+
+            <div class="asset-row">
+                <div class="asset-name">
+                    <div style="background:#365ddd;color:white;border-radius:50%;padding:5px">
+                        $
+                    </div>
+                    US dollar
+                </div>
+                <span>2,825.76</span>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <span>◈</span>Home
+                </div>
+                <div class="nav-item">
+                    <span>▣</span>Markets
+                </div>
+                <div class="nav-item active">
+                    <span>⇄</span>Trade
+                </div>
+                <div class="nav-item">
+                    <span>◇</span>Explore
+                </div>
+                <div class="nav-item">
+                    <span style="color:#c2ff18">◕</span>Assets
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+   
+<!-- JAVASCRIPT -->
+<script>
+
+// KIỂM TRA TÀI KHOẢN ĐĂNG NHẬP
+let currentUser = null;
+
+try {
+    currentUser = JSON.parse(
+        sessionStorage.getItem("currentUser")
+    );
+} catch (error) {
+    console.error("Lỗi dữ liệu đăng nhập:", error);
+}
+
+const headerRight = document.querySelector(".header-right");
+
+// HIỂN THỊ TÀI KHOẢN
+if (currentUser && headerRight) {
+    headerRight.innerHTML = `
+        <span>Xin chào, ${currentUser.name}</span>
+        <a href="dashboard.html">Tài khoản</a>
+        <a href="#" onclick="logout(); return false;">Đăng xuất</a>
+        <button class="menu" onclick="toggleMenu()">☰</button>
+    `;
+}
+
+// ĐĂNG XUẤT
+function logout() {
+    sessionStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+}
+
+// LẤY MENU
+const mobileMenu = document.getElementById("mobileMenu");
+
+// MỞ / ĐÓNG MENU
+function toggleMenu() {
+
+    if (!mobileMenu) return;
+
+    mobileMenu.classList.toggle("active");
+
+    document.body.style.overflow =
+        mobileMenu.classList.contains("active")
+        ? "hidden"
+        : "";
+}
+
+// ĐÓNG MENU
+function closeMenu() {
+
+    if (!mobileMenu) return;
+
+    mobileMenu.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+// ĐÓNG MENU BẰNG ESC
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeMenu();
+    }
+
+});
+
+// ĐÓNG MENU KHI NHẤN LINK
+if (mobileMenu) {
+
+    mobileMenu.querySelectorAll("a").forEach(function(link) {
+
+        link.addEventListener("click", function() {
+            closeMenu();
+        });
+
+    });
+
+    // CHỈ MỞ MỘT DANH MỤC MỖI LẦN
+    const menuItems = mobileMenu.querySelectorAll(
+        ".menu-list details"
+    );
+
+    menuItems.forEach(function(item) {
+
+        item.addEventListener("toggle", function() {
+
+            if (item.open) {
+
+                menuItems.forEach(function(other) {
+
+                    if (other !== item) {
+                        other.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+}
+
+</script>
+</body>
+</html>

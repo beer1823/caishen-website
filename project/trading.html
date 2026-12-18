@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財 神 8888 - BTC/USDT Trading</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #0ecb81;
+    --red: #f6465d;
+    --yellow: #f0b90b;
+    --border: #25282d;
+    --muted: #848e9c;
+    --panel: #080808;
+    --input: #202328;
+}
+
+body {
+    background: #0c0101;
+    color: #eaecef;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* HEADER */
+
+header {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--yellow);
+    font-size: 25px;
+}
+
+/* MARKET */
+
+.market {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 5px 16px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.coin {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.red { color: var(--red); }
+.green { color: var(--green); }
+
+.market-item small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.market-item b {
+    font-size: 12px;
+}
+
+/* MAIN */
+
+.main {
+    display: grid;
+    grid-template-columns: minmax(350px, 1fr) 245px 260px;
+    min-height: 610px;
+}
+
+.panel {
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* CHART */
+
+.chart-tabs {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 0 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.active {
+    color: white;
+    border-bottom: 2px solid var(--yellow);
+}
+
+.timeframes {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 15px;
+    color: #ccc;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.timeframes span {
+    cursor: pointer;
+    padding: 5px;
+}
+
+.timeframes span:hover {
+    color: var(--yellow);
+}
+
+.timeframes .selected {
+    background: #292d32;
+    border-radius: 4px;
+    color: var(--yellow);
+}
+
+.chart {
+    height: 490px;
+    position: relative;
+    overflow: hidden;
+    background: #050505;
+}
+
+#chart {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+}
+
+.chart-zoom {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    display: flex;
+    gap: 5px;
+}
+
+.chart-zoom button {
+    width: 32px;
+    height: 30px;
+    border: 1px solid #353a40;
+    background: #202328;
+    color: white;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.chart-zoom button:hover {
+    background: var(--yellow);
+    color: #000;
+}
+
+.chart-status {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+/* ORDER BOOK */
+
+.order-title {
+    height: 42px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-heading,
+.order-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 5px 8px;
+    text-align: right;
+    font-size: 10px;
+    gap: 3px;
+}
+
+.order-heading {
+    color: var(--muted);
+}
+
+.order-row {
+    height: 23px;
+    position: relative;
+    align-items: center;
+}
+
+.order-row span {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.depth {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    opacity: .17;
+}
+
+.depth-red { background: var(--red); }
+.depth-green { background: var(--green); }
+
+.price-now {
+    font-size: 19px;
+    font-weight: bold;
+    padding: 13px 8px;
+}
+
+/* TRADE */
+
+.trade {
+    padding: 10px 12px;
+}
+
+.switch {
+    display: flex;
+    background: var(--input);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.switch button {
+    flex: 1;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+}
+
+.switch .buy-active {
+    background: var(--green);
+    color: white;
+}
+
+.switch .sell-active {
+    background: var(--red);
+    color: white;
+}
+
+.trade-type {
+    display: flex;
+    gap: 18px;
+    color: #aaa;
+    margin: 18px 0;
+}
+
+.trade-type button {
+    border: 0;
+    padding: 0 0 7px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.trade-type button.selected {
+    color: var(--yellow);
+    border-bottom: 1px solid var(--yellow);
+}
+
+.trade-type button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.label {
+    color: #aaa;
+    margin: 12px 0 7px;
+}
+
+.input {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    background: var(--input);
+    border-radius: 8px;
+    padding: 0 10px;
+    margin-bottom: 10px;
+}
+
+.input input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: white;
+}
+
+.input span {
+    color: #aaa;
+    white-space: nowrap;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--yellow);
+}
+
+.percent {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 10px;
+    margin: 8px 0 18px;
+}
+
+.balance {
+    color: #999;
+    line-height: 25px;
+    margin: 15px 0;
+}
+
+.submit {
+    width: 100%;
+    height: 42px;
+    border: 0;
+    border-radius: 25px;
+    color: white;
+    background: var(--green);
+    font-weight: bold;
+}
+
+.submit.sell-mode {
+    background: var(--red);
+}
+
+/* BOTTOM */
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    min-height: 215px;
+    border-top: 1px solid var(--border);
+}
+
+.history-tabs {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    padding: 0 15px;
+    border-bottom: 1px solid var(--border);
+    color: #999;
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+.history-tabs span {
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 55px 10px;
+}
+
+.futures {
+    padding: 15px;
+    color: #999;
+    line-height: 32px;
+}
+
+.futures h4 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.futures div {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* FOOTER */
+
+footer {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    padding: 0 15px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid var(--border);
+}
+
+footer span {
+    cursor: pointer;
+}
+
+footer span:hover {
+    color: var(--yellow);
+}
+
+/* SIDE MENU */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.72);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 330px;
+    max-width: 85%;
+    height: 100vh;
+    height: 100dvh;
+    background: #11151b;
+    border-left: 1px solid #303640;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    overflow-y: auto;
+    padding: 0 16px 20px;
+    box-shadow: -10px 0 30px rgba(0,0,0,.4);
+}
+
+.side-menu.open {
+    transform: translateX(0);
+}
+
+.menu-header {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303640;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu-close {
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    font-size: 28px;
+    width: 38px;
+    height: 38px;
+}
+
+.menu-account {
+    padding: 20px 5px;
+    border-bottom: 1px solid #303640;
+}
+
+.menu-account small {
+    color: #848e9c;
+}
+
+.menu-account h3 {
+    color: var(--yellow);
+    margin-top: 8px;
+    font-size: 19px;
+}
+
+.menu-account p {
+    color: #848e9c;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.menu-section {
+    color: #848e9c;
+    font-size: 11px;
+    margin: 20px 5px 8px;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    height: 47px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #eaecef;
+    text-align: left;
+    font-size: 13px;
+}
+
+.menu-item:hover {
+    background: #252b35;
+    color: var(--yellow);
+}
+
+.menu-icon {
+    width: 23px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.menu-arrow {
+    margin-left: auto;
+    color: #626d7a;
+}
+
+.menu-divider {
+    border: 0;
+    border-top: 1px solid #303640;
+    margin: 12px 0;
+}
+
+.menu-version {
+    color: #626d7a;
+    font-size: 11px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .main {
+        grid-template-columns: minmax(350px,1fr) 220px;
+    }
+
+    .trade {
+        display: none;
+    }
+
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .futures {
+        display: none;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 10px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .nav .desktop {
+        display: none;
+    }
+
+    .main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chart-panel {
+        height: 440px;
+    }
+
+    .chart {
+        height: 358px;
+    }
+
+    .order-panel {
+        height: 420px;
+    }
+
+    .market {
+        gap: 16px;
+    }
+
+    .bottom {
+        min-height: 160px;
+    }
+
+    .history-tabs {
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">◼ 財 神 8888</div>
+
+    <div class="nav">
+        <span>⌕</span>
+        <a href="nap.html"
+   class="desktop"
+   style="
+       background:white;
+       color:black;
+       padding:8px 18px;
+       border-radius:20px;
+       text-decoration:none;
+       cursor:pointer;">
+    Nạp
+</a>
+        <a href="taisan.html"
+   class="desktop"
+   style="color:white;text-decoration:none;cursor:pointer">
+    Tài sản⌄
+</a>
+        <span class="desktop">♙</span>
+
+        <button class="menu-button" id="menuButton"
+                aria-label="Mở menu"
+                aria-expanded="false">
+            ☰
+        </button>
+    </div>
+</header>
+
+<!-- MARKET -->
+
+<section class="market">
+
+    <div class="coin">🟠 BTC/USDT ⌄</div>
+
+    <div class="market-item">
+        <b id="marketPrice" class="red">Đang tải...</b>
+        <small id="marketChange">Đang kết nối...</small>
+    </div>
+
+    <div class="market-item">
+        <small>Giá trung bình 24h</small>
+        <b id="avgPrice">--</b>
+    </div>
+
+    <div class="market-item">
+        <small>Giá cao 24h</small>
+        <b id="highPrice">--</b>
+    </div>
+
+    <div class="market-item">
+        <small>Giá thấp 24h</small>
+        <b id="lowPrice">--</b>
+    </div>
+
+</section>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- CHART -->
+
+    <section class="panel chart-panel">
+
+        <div class="chart-tabs">
+            <span class="active">Biểu đồ</span>
+            <span>Thông tin</span>
+            <span>Dữ liệu giao dịch</span>
+            <span>Hoạt động</span>
+        </div>
+
+        <div class="timeframes" id="timeframes">
+             <span data-interval="1s" class="selected">1s</span>
+            <span data-interval="1m" class="selected">1m</span>
+            <span data-interval="3m">3m</span>
+            <span data-interval="5m">5m</span>
+            <span data-interval="15m">15m</span>
+            <span data-interval="30m">30m</span>
+            <span data-interval="1h">1h</span>
+            <span data-interval="2h">2h</span>
+            <span data-interval="4h">4h</span>
+            <span data-interval="1d">1d</span>
+        </div>
+
+        <div class="chart">
+
+            <canvas id="chart"></canvas>
+
+            <div class="chart-status" id="chartStatus">
+                BTC/USDT · Binance
+            </div>
+
+            <div class="chart-zoom">
+                <button id="zoomIn" type="button">+</button>
+                <button id="zoomOut" type="button">−</button>
+                <button id="zoomReset" type="button">↺</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ORDER BOOK -->
+
+    <section class="panel order-panel">
+
+        <div class="order-title">
+            <span class="active">Sổ lệnh</span>
+            <span>Lịch sử</span>
+        </div>
+
+        <div class="order-heading">
+            <span>Giá (USDT)</span>
+            <span>Số (BTC)</span>
+            <span>Tổng (BTC)</span>
+        </div>
+
+        <div id="sellOrders"></div>
+
+        <div class="price-now red" id="bookPrice">
+            Đang tải...
+        </div>
+
+        <div id="buyOrders"></div>
+
+    </section>
+
+    <!-- TRADE -->
+
+    <section class="panel trade">
+
+        <div class="switch">
+            <button id="buyTab" class="buy-active">Mua</button>
+            <button id="sellTab">Bán</button>
+        </div>
+
+        <div class="trade-type" id="orderTypeSelector" role="group" aria-label="Loại lệnh">
+            <button type="button" data-order-type="limit" aria-pressed="false">Giới hạn</button>
+            <button type="button" class="selected" data-order-type="market" aria-pressed="true">Thị trường</button>
+            <button type="button" disabled>TP/SL</button>
+        </div>
+
+        <div class="label">Giá (USDT)</div>
+
+        <div class="input">
+            <input id="price" type="number"
+                   step="0.01" placeholder="Nhập giá">
+            <span>USDT</span>
+        </div>
+
+        <div class="label">Số lượng (BTC)</div>
+
+        <div class="input">
+            <input id="amount" type="number"
+                   step="0.00001" placeholder="Nhập số lượng">
+            <span>BTC</span>
+        </div>
+
+        <div class="label">Tỷ lệ</div>
+
+        <input type="range" id="percent"
+               min="0" max="100" step="25" value="0">
+
+        <div class="percent">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+        </div>
+
+        <div class="label">Tổng (USDT)</div>
+
+        <div class="input">
+            <input id="total" readonly>
+            <span>USDT</span>
+        </div>
+
+        <div class="balance">
+    Khả dụng <b id="available">10,000.00 USDT</b><br>
+
+    BTC khả dụng <b id="availableBTC">0.25000000 BTC</b><br>
+
+    Tổng tài sản <b id="totalEquity">-- USDT</b><br>
+
+    Lãi/lỗ <b id="profitLoss">0.00 USDT</b><br>
+
+    Biến động số dư
+    <b id="balanceROI" class="green">0.00%</b><br>
+
+    Mua tối đa <b id="maxAmount">-- BTC</b>
+</div>
+
+        <button class="submit" id="submit">
+            Mua BTC
+        </button>
+
+        <div class="balance">
+            Phí giao dịch dự kiến: 0.1%<br>
+            <small>Chế độ mô phỏng, không gửi lệnh lên sàn.</small>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- HISTORY -->
+
+<section class="bottom">
+
+    <div>
+
+        
+<div class="history-tabs">
+    <span id="pendingTab">
+        Đang xử lý (<b id="pendingCount">0</b>)
+    </span>
+
+    <span id="filledTab" class="active">
+        Lệnh đã khớp (<b id="orderCount">0</b>)
+    </span>
+
+    <span id="historyTab">
+        Lịch sử lệnh
+    </span>
+
+    <span>Vị thế mở</span>
+    <span>Lịch sử vị thế</span>
+</div>
+
+<div id="history" class="empty">
+    Chưa có dữ liệu
+</div>
+
+
+    </div>
+
+    <div class="futures">
+    <h4>Chế độ futures</h4>
+
+    <div>
+        <span>USDT khả dụng</span>
+        <b id="futureUSDT">10,000.00</b>
+    </div>
+
+    <div>
+        <span>BTC khả dụng</span>
+        <b id="futureBTC">0.25000000</b>
+    </div>
+
+    <div>
+        <span>Tài sản USDT</span>
+        <b id="futureEquity">--</b>
+    </div>
+
+    <div>
+        <span>Lãi/lỗ</span>
+        <b id="futurePnL">0.00</b>
+    </div>
+
+    <div>
+        <span>ROI</span>
+        <b id="futureROI">0.00%</b>
+    </div>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="coinSelector">
+    <span class="favorite-title">Mục yêu thích</span>
+
+    <span class="coin-option selected" data-symbol="BTCUSDT">BTC/USDT</span>
+    <span class="coin-option" data-symbol="ETHUSDT">ETH/USDT</span>
+    <span class="coin-option" data-symbol="BNBUSDT">BNB/USDT</span>
+    <span class="coin-option" data-symbol="SOLUSDT">SOL/USDT</span>
+    <span class="coin-option" data-symbol="DOGEUSDT">DOGE/USDT</span>
+    <span class="coin-option" data-symbol="XRPUSDT">XRP/USDT</span>
+    <span class="coin-option" data-symbol="XAUTUSDT">XAUT/USDT</span>
+    <span class="coin-option" data-symbol="HYPEUSDT">HYPE/USDT</span>
+    <span class="coin-option" data-symbol="OKBUSDT">OKB/USDT</span>
+</footer>
+
+<!-- MENU -->
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="side-menu" id="sideMenu"
+       aria-label="Menu chính"
+       aria-hidden="true">
+
+    <div class="menu-header">
+        <span>◼ 財 神 8888</span>
+        <button class="menu-close" id="menuClose">×</button>
+    </div>
+
+    <div class="menu-account">
+        <small>TÀI KHOẢN CỦA BẠN</small>
+        <h3>Xin chào!</h3>
+        <p>Quản lý tài khoản giao dịch</p>
+    </div>
+
+    <div class="menu-section">Tổng quan</div>
+
+    <button class="menu-item" data-page="Trang chủ">
+        <span class="menu-icon">⌂</span>
+        Trang chủ
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Thị trường">
+        <span class="menu-icon">▥</span>
+        Thị trường
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Giao dịch">
+        <span class="menu-icon">⇄</span>
+        Giao dịch
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Futures">
+        <span class="menu-icon">◈</span>
+        Futures
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <hr class="menu-divider">
+
+    <div class="menu-section">Tài sản</div>
+
+    <button class="menu-item" onclick="window.location.href='taisan.html'">
+    <span class="menu-icon">▣</span>
+    Ví tài sản
+    <span class="menu-arrow">›</span>
+</button>
+
+    <button class="menu-item" id="depositButton">
+    <span class="menu-icon">↓</span>
+    Nạp tiền
+    <span class="menu-arrow">›</span>
+</button>
+
+    <button class="menu-item" data-page="Rút tiền">
+        <span class="menu-icon">↑</span>
+        Rút tiền
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Lịch sử giao dịch">
+        <span class="menu-icon">◷</span>
+        Lịch sử giao dịch
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <hr class="menu-divider">
+
+    <div class="menu-section">Cài đặt</div>
+
+    <button class="menu-item" data-page="Thông tin cá nhân">
+        <span class="menu-icon">♙</span>
+        Thông tin cá nhân
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Bảo mật">
+        <span class="menu-icon">♧</span>
+        Bảo mật
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Thông báo">
+        <span class="menu-icon">♧</span>
+        Thông báo
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item" data-page="Ngôn ngữ">
+        <span class="menu-icon">文</span>
+        Ngôn ngữ
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <hr class="menu-divider">
+
+    <div class="menu-section">Khác</div>
+
+    <button class="menu-item" data-page="Trung tâm hỗ trợ">
+        <span class="menu-icon">?</span>
+        Trung tâm hỗ trợ
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button class="menu-item logout-btn" id="logout">
+        <span class="menu-icon">⇥</span>
+        Đăng xuất
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <div class="menu-version">
+        財 神 8888 · Phiên bản 1.0.0
+    </div>
+
+</aside>
+
+<script>
+    
+
+/* =================================
+   CẤU HÌNH
+================================= */
+
+let SYMBOL = "btcusdt";
+
+const API = "https://api.binance.com/api/v3";
+const ORDER_SETTLEMENT_DELAY_MS = 30_000;
+
+const COINS = {
+    "BTCUSDT": "BTC/USDT",
+    "ETHUSDT": "ETH/USDT",
+    "BNBUSDT": "BNB/USDT",
+    "SOLUSDT": "SOL/USDT",
+    "DOGEUSDT": "DOGE/USDT",
+    "XRPUSDT": "XRP/USDT",
+    "XAUTUSDT": "XAUT/USDT",
+    "HYPEUSDT": "HYPE/USDT",
+    "OKBUSDT": "OKB/USDT"
+};
+
+const formatPrice = value =>
+    Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+const formatAmount = value =>
+    Number(value).toFixed(5);
+
+const $ = id => document.getElementById(id);
+
+/* =================================
+   CHỌN ĐỒNG COIN REALTIME
+================================= */
+
+function changeCoin(newSymbol) {
+
+    if (!COINS[newSymbol]) return;
+
+    if (orders.some(order => order.status === "pending") && newSymbol.toLowerCase() !== "btcusdt") {
+        alert("Vui lòng chờ lệnh BTC/USDT xử lý xong trước khi đổi cặp.");
+        return;
+    }
+
+    if (SYMBOL === newSymbol.toLowerCase()) return;
+
+    SYMBOL = newSymbol.toLowerCase();
+
+    // Cập nhật tên coin trên giao diện
+    const coinName = COINS[newSymbol];
+
+    document.querySelector(".coin").innerText =
+        "🟠 " + coinName + " ⌄";
+
+    $("chartStatus").innerText =
+        coinName + " · Binance · " + interval;
+
+    // Cập nhật trạng thái nút đang chọn
+    document.querySelectorAll(".coin-option").forEach(item => {
+
+        item.classList.toggle(
+            "selected",
+            item.dataset.symbol === newSymbol
+        );
+
+    });
+
+    // Xóa dữ liệu coin cũ
+    candles = [];
+    bids = [];
+    asks = [];
+
+    currentPrice = 0;
+
+    $("marketPrice").innerText = "Đang tải...";
+    $("marketChange").innerText = "Đang kết nối...";
+
+    $("avgPrice").innerText = "--";
+    $("highPrice").innerText = "--";
+    $("lowPrice").innerText = "--";
+
+    $("bookPrice").innerText = "Đang tải...";
+
+    $("sellOrders").innerHTML = "";
+    $("buyOrders").innerHTML = "";
+
+    // Đặt lại giá để không giữ giá của coin cũ
+    priceInput.value = "";
+
+    amountInput.value = "";
+    totalInput.value = "";
+
+    percentInput.value = 0;
+
+    calculate();
+
+    // Kết nối dữ liệu coin mới
+    connectTickerSocket();
+    connectDepthSocket();
+    loadCandles();
+
+}
+
+// Bắt sự kiện chọn coin
+$("coinSelector").addEventListener("click", function(event) {
+
+    const item = event.target.closest("[data-symbol]");
+
+    if (!item) return;
+
+    changeCoin(item.dataset.symbol);
+
+});
+
+/* =================================
+   MENU
+================================= */
+
+const menuButton = $("menuButton");
+const menuClose = $("menuClose");
+const menuOverlay = $("menuOverlay");
+const sideMenu = $("sideMenu");
+
+function openMenu() {
+    sideMenu.classList.add("open");
+    menuOverlay.classList.add("show");
+    document.body.classList.add("menu-open");
+
+    menuButton.setAttribute("aria-expanded", "true");
+    sideMenu.setAttribute("aria-hidden", "false");
+}
+
+function closeMenu() {
+    sideMenu.classList.remove("open");
+    menuOverlay.classList.remove("show");
+    document.body.classList.remove("menu-open");
+
+    menuButton.setAttribute("aria-expanded", "false");
+    sideMenu.setAttribute("aria-hidden", "true");
+}
+
+menuButton.addEventListener("click", openMenu);
+menuClose.addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeMenu();
+});
+
+document.querySelectorAll(".menu-item[data-page]")
+    .forEach(item => {
+        item.addEventListener("click", () => {
+            const page = item.dataset.page;
+
+            closeMenu();
+
+            if (page === "Trang chủ") {
+                window.location.href = "../index.html";
+            }
+
+            else if (page === "Giao dịch" ||
+                     page === "Thị trường") {
+                window.location.href = "thitruong.html";
+            }
+
+            else if (page === "Ví tài sản") {
+                window.location.href = "../taisan.html";
+            }
+
+            else {
+                alert("Bạn đã chọn: " + page);
+            }
+        });
+    });
+
+$("logout").addEventListener("click", () => {
+    if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+        closeMenu();
+        window.location.href = "index.html";
+    }
+});
+
+/* =================================
+   TRẠNG THÁI GIAO DỊCH DEMO
+================================= */
+
+let mode = "buy";
+let orderType = "market";
+
+const savedUSDT = localStorage.getItem("balanceUSDT");
+const savedBTC = localStorage.getItem("balanceBTC");
+
+let balanceUSDT =
+    savedUSDT !== null ? Number(savedUSDT) : 10000;
+
+let balanceBTC =
+    savedBTC !== null ? Number(savedBTC) : 0.25;
+
+let orders = [];
+try {
+    const savedOrders = JSON.parse(localStorage.getItem("orders") || "[]");
+    if (Array.isArray(savedOrders)) orders = savedOrders;
+} catch (error) {
+    console.warn("Không đọc được lịch sử lệnh đã lưu:", error);
+}
+
+function getReservedUSDT(exceptOrderId = null) {
+    return orders.reduce((reserved, order) => {
+        if (order.status !== "pending" || order.type !== "buy" || order.id === exceptOrderId) {
+            return reserved;
+        }
+        const price = Number(order.referencePrice ?? order.price);
+        return reserved + price * Number(order.amount) * (1 + Number(order.feeRate || 0.001));
+    }, 0);
+}
+
+function getReservedBTC(exceptOrderId = null) {
+    return orders.reduce((reserved, order) => {
+        if (order.status !== "pending" || order.type !== "sell" || order.id === exceptOrderId) {
+            return reserved;
+        }
+        return reserved + Number(order.amount);
+    }, 0);
+}
+
+let historyMode = orders.some(order => order.status === "pending") ? "pending" : "filled";
+
+const priceInput = $("price");
+const amountInput = $("amount");
+const totalInput = $("total");
+const percentInput = $("percent");
+const orderTypeButtons = document.querySelectorAll("#orderTypeSelector [data-order-type]");
+
+priceInput.readOnly = orderType === "market";
+
+function setOrderType(type) {
+    orderType = type;
+
+    orderTypeButtons.forEach(button => {
+        const selected = button.dataset.orderType === type;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    });
+
+    priceInput.readOnly = type === "market";
+    if (type === "market" && currentPrice > 0) {
+        priceInput.value = currentPrice.toFixed(2);
+    }
+
+    calculate();
+}
+
+orderTypeButtons.forEach(button => {
+    button.addEventListener("click", () => setOrderType(button.dataset.orderType));
+});
+
+function setMode(type) {
+
+    mode = type;
+
+    $("buyTab").className =
+        type === "buy" ? "buy-active" : "";
+
+    $("sellTab").className =
+        type === "sell" ? "sell-active" : "";
+
+    $("submit").innerText =
+        type === "buy" ? "Mua BTC" : "Bán BTC";
+
+    $("submit").className =
+        type === "buy" ? "submit" : "submit sell-mode";
+
+    updateBalance();
+    calculate();
+    updatePercent();
+
+}
+
+$("buyTab").addEventListener("click", () => setMode("buy"));
+$("sellTab").addEventListener("click", () => setMode("sell"));
+
+function updateBalance() {
+    const availableUSDT = Math.max(0, balanceUSDT - getReservedUSDT());
+    const availableBTC = Math.max(0, balanceBTC - getReservedBTC());
+
+    $("available").innerText =
+        formatPrice(availableUSDT) + " USDT";
+
+    $("availableBTC").innerText =
+        availableBTC.toFixed(8) + " BTC";
+
+    $("futureUSDT").innerText = formatPrice(availableUSDT);
+    $("futureBTC").innerText = availableBTC.toFixed(8);
+
+    if (btcMarketPrice <= 0) {
+        $("totalEquity").innerText = "-- USDT";
+        $("profitLoss").innerText = "-- USDT";
+        $("balanceROI").innerText = "--%";
+        $("futureEquity").innerText = "--";
+        $("futurePnL").innerText = "--";
+        $("futureROI").innerText = "--%";
+        return;
+    }
+
+    const equity = balanceUSDT + balanceBTC * btcMarketPrice;
+    if (initialEquity === null) initialEquity = equity;
+
+    const profitLoss = equity - initialEquity;
+    const roi = initialEquity > 0 ? profitLoss / initialEquity * 100 : 0;
+    const pnlColor = profitLoss >= 0 ? "green" : "red";
+    const signedPnL = (profitLoss >= 0 ? "+" : "") + formatPrice(profitLoss);
+
+    $("totalEquity").innerText = formatPrice(equity) + " USDT";
+    $("profitLoss").innerText = signedPnL + " USDT";
+    $("profitLoss").className = pnlColor;
+    $("balanceROI").innerText = (roi >= 0 ? "+" : "") + roi.toFixed(2) + "%";
+    $("balanceROI").className = pnlColor;
+
+    $("futureEquity").innerText = formatPrice(equity);
+    $("futurePnL").innerText = signedPnL;
+    $("futureROI").innerText = (roi >= 0 ? "+" : "") + roi.toFixed(2) + "%";
+    $("futurePnL").className = pnlColor;
+    $("futureROI").className = pnlColor;
+}
+
+function calculate() {
+    const p = Number(priceInput.value);
+    const a = Number(amountInput.value);
+
+    const total = p > 0 && a > 0 ? p * a : 0;
+
+    totalInput.value = total.toFixed(2);
+
+    const availableUSDT = Math.max(0, balanceUSDT - getReservedUSDT());
+    const availableBTC = Math.max(0, balanceBTC - getReservedBTC());
+    $("maxAmount").innerText =
+        p > 0
+            ? (mode === "buy"
+                ? (availableUSDT / (p * 1.001))
+                : availableBTC).toFixed(8) + " BTC"
+            : "-- BTC";
+}
+
+priceInput.addEventListener("input", calculate);
+amountInput.addEventListener("input", calculate);
+
+function updatePercent() {
+    const p = Number(priceInput.value);
+    const ratio = Number(percentInput.value) / 100;
+
+    if (p <= 0) return;
+
+    const availableUSDT = Math.max(0, balanceUSDT - getReservedUSDT());
+    const availableBTC = Math.max(0, balanceBTC - getReservedBTC());
+    const max = mode === "buy"
+        ? (availableUSDT / (p * 1.001))
+        : availableBTC;
+
+    amountInput.value = (max * ratio).toFixed(8);
+
+    calculate();
+}
+
+percentInput.addEventListener("input", updatePercent);
+
+/* =================================
+   ĐẶT LỆNH DEMO
+================================= */
+
+function placeOrder() {
+    if (SYMBOL !== "btcusdt") {
+        alert("Giao dịch mô phỏng hiện chỉ hỗ trợ cặp BTC/USDT.");
+        return;
+    }
+
+    const referencePrice = orderType === "market"
+        ? currentPrice
+        : Number(priceInput.value);
+    const amount = Number(amountInput.value);
+
+    if (!Number.isFinite(referencePrice) || !Number.isFinite(amount) ||
+        referencePrice <= 0 || amount <= 0) {
+        alert("Vui lòng nhập giá và số lượng hợp lệ!");
+        return;
+    }
+
+    const estimatedTotal = referencePrice * amount;
+    const estimatedFee = estimatedTotal * 0.001;
+
+    if (mode === "buy" && estimatedTotal + estimatedFee > balanceUSDT - getReservedUSDT()) {
+        alert("Số dư USDT khả dụng không đủ!");
+        return;
+    }
+
+    if (mode === "sell" && amount > balanceBTC - getReservedBTC()) {
+        alert("Số dư BTC khả dụng không đủ!");
+        return;
+    }
+
+    const placedAt = Date.now();
+    orders.unshift({
+        id: `${placedAt}-${Math.random().toString(36).slice(2, 8)}`,
+        type: mode,
+        orderType,
+        status: "pending",
+        referencePrice,
+        price: referencePrice,
+        amount,
+        total: estimatedTotal,
+        fee: estimatedFee,
+        feeRate: 0.001,
+        placedAt,
+        executeAt: placedAt + ORDER_SETTLEMENT_DELAY_MS,
+        time: new Date(placedAt).toLocaleTimeString("vi-VN")
+    });
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+    historyMode = "pending";
+    syncHistoryTabs();
+    renderHistory();
+    updateBalance();
+
+    amountInput.value = "";
+    percentInput.value = 0;
+    calculate();
+    drawChart();
+
+    $("history").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    alert("Đã nhận lệnh mô phỏng. Lệnh sẽ được xử lý sau 30 giây.");
+}
+
+$("submit").addEventListener("click", placeOrder);
+
+function processPendingOrders() {
+    const now = Date.now();
+    let changed = false;
+
+    orders.forEach(order => {
+        if (order.status !== "pending" || order.executeAt > now) return;
+        if (!btcPriceUpdatedAt || now - btcPriceUpdatedAt > 10000) return;
+
+        if (order.orderType === "limit") {
+            const limitPrice = Number(order.referencePrice);
+            const limitReached = order.type === "buy"
+                ? btcMarketPrice <= limitPrice
+                : btcMarketPrice >= limitPrice;
+
+            if (!limitReached) {
+                order.status = "expired";
+                order.reason = "Giá thị trường chưa chạm giá giới hạn sau 30 giây.";
+                order.completedAt = now;
+                changed = true;
+                return;
+            }
+        }
+
+        const executionPrice = order.orderType === "market"
+            ? btcMarketPrice
+            : Number(order.referencePrice);
+        if (!Number.isFinite(executionPrice) || executionPrice <= 0) return;
+
+        const total = executionPrice * Number(order.amount);
+        const fee = total * Number(order.feeRate || 0.001);
+
+        if (order.type === "buy") {
+            const availableUSDT = balanceUSDT - getReservedUSDT(order.id);
+            if (total + fee > availableUSDT) {
+                order.status = "rejected";
+                order.reason = "Số dư USDT không đủ khi đến thời điểm khớp.";
+            } else {
+                balanceUSDT -= total + fee;
+                balanceBTC += Number(order.amount);
+                order.status = "filled";
+            }
+        } else {
+            const availableBTC = balanceBTC - getReservedBTC(order.id);
+            if (Number(order.amount) > availableBTC) {
+                order.status = "rejected";
+                order.reason = "Số dư BTC không đủ khi đến thời điểm khớp.";
+            } else {
+                balanceBTC -= Number(order.amount);
+                balanceUSDT += total - fee;
+                order.status = "filled";
+            }
+        }
+
+        order.price = executionPrice;
+        order.total = total;
+        order.fee = fee;
+        order.completedAt = now;
+        changed = true;
+    });
+
+    if (!changed) return;
+
+    localStorage.setItem("balanceUSDT", String(balanceUSDT));
+    localStorage.setItem("balanceBTC", String(balanceBTC));
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    historyMode = orders.some(order => order.status === "pending")
+        ? "pending"
+        : "filled";
+    syncHistoryTabs();
+    updateBalance();
+    calculate();
+    renderHistory();
+}
+
+function renderHistory() {
+
+    const pendingOrders = orders.filter(order => order.status === "pending");
+    const filledOrders = orders.filter(
+        order => order.status === "filled" || !order.status
+    );
+    $("pendingCount").innerText = pendingOrders.length;
+    $("orderCount").innerText = filledOrders.length;
+
+    const container = $("history");
+    container.innerHTML = "";
+
+    const visibleOrders = historyMode === "pending"
+        ? pendingOrders
+        : historyMode === "filled"
+            ? filledOrders
+            : orders;
+    if (visibleOrders.length === 0) {
+        container.className = "empty";
+        container.innerText = historyMode === "pending"
+            ? "Không có lệnh đang chờ xử lý"
+            : historyMode === "filled"
+                ? "Chưa có lệnh đã khớp"
+                : "Chưa có lịch sử lệnh";
+        return;
+    }
+
+    container.className = "";
+
+    // Tiêu đề bảng
+    const table = document.createElement("div");
+
+    table.style.cssText = `
+        width: 100%;
+        min-width: 550px;
+    `;
+
+    table.innerHTML = `
+        <div style="
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.2fr;
+            gap:8px;
+            padding:13px 15px;
+            color:#848e9c;
+            border-bottom:1px solid #25282d;
+            font-size:12px;
+        ">
+            <span>Loại lệnh</span>
+            <span>Giá (USDT)</span>
+            <span>Số lượng (BTC)</span>
+            <span>Tổng (USDT)</span>
+            <span>Trạng thái</span>
+            <span>Thời gian</span>
+        </div>
+    `;
+
+    visibleOrders.forEach(order => {
+
+        const row = document.createElement("div");
+
+        row.style.cssText = `
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.2fr;
+            gap:8px;
+            padding:15px;
+            border-bottom:1px solid #25282d;
+            font-size:12px;
+            align-items:center;
+        `;
+
+        const type = document.createElement("span");
+
+        type.innerText =
+            order.type === "buy" ? "MUA BTC" : "BÁN BTC";
+
+        type.style.color =
+            order.type === "buy" ? "#0ecb81" : "#f6465d";
+
+        const price = document.createElement("span");
+        price.innerText = formatPrice(order.price);
+
+        const amount = document.createElement("span");
+        amount.innerText = order.amount.toFixed(8);
+
+        const total = document.createElement("span");
+        total.innerText = formatPrice(order.total);
+
+        const status = document.createElement("span");
+        if (order.status === "pending") {
+            const secondsLeft = Math.max(0, Math.ceil((order.executeAt - Date.now()) / 1000));
+            status.innerText = `Đang xử lý · ${secondsLeft}s`;
+            status.style.color = "#e7b84b";
+        } else if (order.status === "rejected") {
+            status.innerText = "Bị từ chối";
+            status.title = order.reason || "Lệnh không thể khớp.";
+            status.style.color = "#f6465d";
+        } else if (order.status === "expired") {
+            status.innerText = "Hết hạn";
+            status.title = order.reason || "Lệnh đã hết hạn sau 30 giây.";
+            status.style.color = "#848e9c";
+        } else {
+            status.innerText = "Đã khớp";
+            status.style.color = "#0ecb81";
+        }
+
+        const time = document.createElement("span");
+        time.innerText = order.time;
+
+        row.append(type, price, amount, total, status, time);
+
+        table.appendChild(row);
+    });
+
+    container.style.overflowX = "auto";
+    container.appendChild(table);
+}
+
+setInterval(() => {
+    if ((historyMode === "pending" || historyMode === "history") &&
+        orders.some(order => order.status === "pending")) {
+        renderHistory();
+    }
+}, 1000);
+
+function syncHistoryTabs() {
+    $("pendingTab").classList.toggle("active", historyMode === "pending");
+    $("filledTab").classList.toggle("active", historyMode === "filled");
+    $("historyTab").classList.toggle("active", historyMode === "history");
+}
+
+$("pendingTab").addEventListener("click", () => {
+    historyMode = "pending";
+    syncHistoryTabs();
+    renderHistory();
+});
+
+$("filledTab").addEventListener("click", () => {
+    historyMode = "filled";
+    syncHistoryTabs();
+    renderHistory();
+});
+
+$("historyTab").addEventListener("click", () => {
+    historyMode = "history";
+    syncHistoryTabs();
+    renderHistory();
+});
+/* =================================
+   BINANCE MARKET DATA
+================================= */
+
+let currentPrice = 0;
+const savedLastBTCPrice = Number(localStorage.getItem("lastBTCPrice"));
+let btcMarketPrice = Number.isFinite(savedLastBTCPrice) && savedLastBTCPrice > 0
+    ? savedLastBTCPrice
+    : 0;
+let btcPriceUpdatedAt = 0;
+let initialEquity = null;
+let bids = [];
+let asks = [];
+
+let depthSocket = null;
+let tickerSocket = null;
+
+let depthTimer = null;
+let tickerTimer = null;
+
+let depthRetry = 0;
+let tickerRetry = 0;
+
+function connectTickerSocket() {
+
+    clearTimeout(tickerTimer);
+
+    if (tickerSocket) {
+        const oldSocket = tickerSocket;
+
+        oldSocket.onclose = null;
+        oldSocket.onerror = null;
+        oldSocket.close();
+
+        tickerSocket = null;
+    }
+
+    const ws = new WebSocket(
+        `wss://stream.binance.com:9443/ws/${SYMBOL}@ticker`
+    );
+
+    tickerSocket = ws;
+
+    tickerSocket.onmessage = event => {
+        const data = JSON.parse(event.data);
+
+        if (data.e !== "24hrTicker") return;
+
+        currentPrice = Number(data.c);
+        if (SYMBOL === "btcusdt") {
+            btcMarketPrice = currentPrice;
+            btcPriceUpdatedAt = Date.now();
+            localStorage.setItem("lastBTCPrice", String(currentPrice));
+        }
+
+        if (orderType === "market") {
+            priceInput.value = currentPrice.toFixed(2);
+            calculate();
+        }
+
+        updateBalance();
+        processPendingOrders();
+
+        $("marketPrice").innerText = formatPrice(data.c);
+        $("avgPrice").innerText = formatPrice(data.w);
+        $("highPrice").innerText = formatPrice(data.h);
+        $("lowPrice").innerText = formatPrice(data.l);
+
+        const change = Number(data.P);
+        const changeValue = Number(data.p);
+
+        $("marketChange").innerText =
+            (changeValue >= 0 ? "+" : "") +
+            formatPrice(changeValue) +
+            " (" + (change >= 0 ? "+" : "") +
+            change.toFixed(2) + "%)";
+
+        const color = change >= 0 ? "green" : "red";
+
+        $("marketPrice").className = color;
+        $("marketChange").className = color;
+        $("bookPrice").className = "price-now " + color;
+
+        $("bookPrice").innerText =
+            formatPrice(currentPrice) +
+            (change >= 0 ? " ↑" : " ↓");
+
+        if (orderType === "limit" && (!priceInput.value || Number(priceInput.value) <= 0)) {
+            priceInput.value = currentPrice.toFixed(2);
+        }
+
+        drawChart();
+    };
+
+    tickerSocket.onclose = () => {
+        tickerTimer = setTimeout(
+            connectTickerSocket,
+            Math.min(3000 * (2 ** tickerRetry++), 30000)
+        );
+    };
+
+    tickerSocket.onerror = () => {
+        tickerSocket.close();
+    };
+  
+}
+
+
+/* =================================
+   ORDER BOOK
+================================= */
+
+function connectDepthSocket() {
+    clearTimeout(depthTimer);
+
+    if (depthSocket) depthSocket.close();
+
+    depthSocket = new WebSocket(
+        `wss://stream.binance.com:9443/ws/${SYMBOL}@depth20@100ms`
+    );
+
+    depthSocket.onopen = () => {
+        depthRetry = 0;
+        console.log("Order book connected");
+    };
+
+    depthSocket.onmessage = event => {
+        const data = JSON.parse(event.data);
+
+        bids = data.bids || data.b || [];
+        asks = data.asks || data.a || [];
+
+        renderBook();
+    };
+
+    depthSocket.onclose = () => {
+        depthTimer = setTimeout(
+            connectDepthSocket,
+            Math.min(3000 * (2 ** depthRetry++), 30000)
+        );
+    };
+
+    depthSocket.onerror = () => {
+        depthSocket.close();
+    };
+}
+
+function renderBook() {
+    if (!bids.length || !asks.length) return;
+
+    $("sellOrders").innerHTML = "";
+    $("buyOrders").innerHTML = "";
+
+    const sellList = [...asks]
+        .sort((a, b) => Number(a[0]) - Number(b[0]))
+        .slice(0, 10);
+
+    const buyList = [...bids]
+        .sort((a, b) => Number(b[0]) - Number(a[0]))
+        .slice(0, 10);
+
+    const maxSize = Math.max(
+        ...[...sellList, ...buyList].map(x => Number(x[1])),
+        0.000001
+    );
+
+    function addRow(container, order, type, cumulative) {
+        const p = Number(order[0]);
+        const a = Number(order[1]);
+
+        const width = Math.min(100, a / maxSize * 100);
+
+        const row = document.createElement("div");
+        row.className = "order-row " + type;
+
+        const depth = document.createElement("div");
+        depth.className =
+            "depth " + (type === "red" ? "depth-red" : "depth-green");
+
+        depth.style.width = width + "%";
+
+        const price = document.createElement("span");
+        price.textContent = formatPrice(p);
+
+        const amount = document.createElement("span");
+        amount.textContent = formatAmount(a);
+
+        const total = document.createElement("span");
+        total.textContent = formatAmount(cumulative);
+
+        row.append(depth, price, amount, total);
+        container.appendChild(row);
+    }
+
+    let sellTotal = 0;
+
+    sellList.forEach(order => {
+        sellTotal += Number(order[1]);
+        addRow($("sellOrders"), order, "red", sellTotal);
+    });
+
+    let buyTotal = 0;
+
+    buyList.forEach(order => {
+        buyTotal += Number(order[1]);
+        addRow($("buyOrders"), order, "green", buyTotal);
+    });
+}
+
+/* =================================
+   BINANCE CANDLESTICK CHART
+================================= */
+
+const canvas = $("chart");
+const ctx = canvas.getContext("2d");
+
+let candles = [];
+let interval = "1m";
+let chartSocket = null;
+let chartRetryTimer = null;
+
+let visibleCount = 60;
+const MIN_CANDLES = 10;
+const MAX_CANDLES = 200;
+
+async function loadCandles() {
+    $("chartStatus").innerText = "Đang tải dữ liệu biểu đồ...";
+
+    try {
+       const response = await fetch(
+    `${API}/klines?symbol=${SYMBOL.toUpperCase()}&interval=${interval}&limit=200`
+);
+
+if (!response.ok) {
+            throw new Error("Không tải được dữ liệu Binance");
+        }
+
+        const data = await response.json();
+
+        candles = data.map(k => ({
+            time: k[0],
+            open: Number(k[1]),
+            high: Number(k[2]),
+            low: Number(k[3]),
+            close: Number(k[4]),
+            volume: Number(k[5])
+        }));
+
+        $("chartStatus").innerText =
+            `BTC/USDT · Binance · ${interval}`;
+
+        drawChart();
+        connectChartSocket();
+
+    } catch (error) {
+        console.error(error);
+        $("chartStatus").innerText =
+            "Không thể tải biểu đồ. Đang thử kết nối lại...";
+    }
+}
+
+function connectChartSocket() {
+clearTimeout(chartRetryTimer);
+
+if (chartSocket) {
+    const oldSocket = chartSocket;
+
+    oldSocket.onclose = null;
+    oldSocket.onerror = null;
+    oldSocket.close();
+
+    chartSocket = null;
+}
+
+    chartSocket = new WebSocket(
+        `wss://stream.binance.com:9443/ws/${SYMBOL}@kline_${interval}`
+    );
+
+    chartSocket.onmessage = event => {
+        const data = JSON.parse(event.data);
+        const k = data.k;
+
+        if (!k) return;
+
+        const candle = {
+            time: k.t,
+            open: Number(k.o),
+            high: Number(k.h),
+            low: Number(k.l),
+            close: Number(k.c),
+            volume: Number(k.v)
+        };
+
+        const last = candles[candles.length - 1];
+
+        if (last && last.time === candle.time) {
+            candles[candles.length - 1] = candle;
+        } else {
+            candles.push(candle);
+
+            if (candles.length > MAX_CANDLES) {
+                candles.shift();
+            }
+        }
+
+        drawChart();
+    };
+
+  function connectChartSocket() {
+
+    clearTimeout(chartRetryTimer);
+
+    if (chartSocket) {
+        chartSocket.onclose = null;
+        chartSocket.onerror = null;
+        chartSocket.close();
+        chartSocket = null;
+    }
+
+    const ws = new WebSocket(
+        `wss://stream.binance.com:9443/ws/${SYMBOL}@kline_${interval}`
+    );
+
+    chartSocket = ws;
+
+    ws.onmessage = event => {
+
+        const data = JSON.parse(event.data);
+        const k = data.k;
+
+        if (!k) return;
+
+        const candle = {
+            time: k.t,
+            open: Number(k.o),
+            high: Number(k.h),
+            low: Number(k.l),
+            close: Number(k.c),
+            volume: Number(k.v)
+        };
+
+        const last = candles[candles.length - 1];
+
+        if (last && last.time === candle.time) {
+            candles[candles.length - 1] = candle;
+        } else {
+            candles.push(candle);
+
+            if (candles.length > MAX_CANDLES) {
+                candles.shift();
+            }
+        }
+
+        drawChart();
+    };
+
+    ws.onclose = () => {
+
+        if (chartSocket !== ws) return;
+
+        chartRetryTimer = setTimeout(() => {
+            connectChartSocket();
+        }, 3000);
+
+    };
+
+    ws.onerror = () => {
+        if (chartSocket === ws) {
+            ws.close();
+        }
+    };
+}
+    chartSocket.onerror = () => {
+        chartSocket.close();
+    };
+}
+
+/* CHANGE TIMEFRAME */
+
+$("timeframes").addEventListener("click", event => {
+    const target = event.target.closest("[data-interval]");
+
+    if (!target) return;
+
+    interval = target.dataset.interval;
+
+    document.querySelectorAll("#timeframes span")
+        .forEach(item => item.classList.remove("selected"));
+
+    target.classList.add("selected");
+
+    visibleCount = 60;
+
+    loadCandles();
+});
+
+/* ZOOM */
+
+$("zoomIn").addEventListener("click", () => {
+    visibleCount = Math.max(
+        MIN_CANDLES,
+        Math.floor(visibleCount / 1.3)
+    );
+
+    drawChart();
+});
+
+$("zoomOut").addEventListener("click", () => {
+    visibleCount = Math.min(
+        MAX_CANDLES,
+        Math.ceil(visibleCount * 1.3)
+    );
+
+    drawChart();
+});
+
+$("zoomReset").addEventListener("click", () => {
+    visibleCount = 60;
+    drawChart();
+});
+
+function getChartIntervalMs() {
+    const match = /^(\d+)([smhd])$/.exec(interval);
+    if (!match) return 60_000;
+
+    const unitMs = { s: 1_000, m: 60_000, h: 3_600_000, d: 86_400_000 }[match[2]];
+    return Number(match[1]) * unitMs;
+}
+
+function drawOrderMarkers(visible, slot, chartWidth, chartHeight, y) {
+    if (!visible.length || !orders.length) return;
+
+    const intervalMs = getChartIntervalMs();
+    const firstTime = Number(visible[0].time);
+    const endTime = Number(visible[visible.length - 1].time) + intervalMs;
+    const labelCounts = new Map();
+    const recentOrders = orders.slice(0, 50).reverse();
+
+    recentOrders.forEach(order => {
+        const placedAt = Number(order.placedAt);
+        if (!Number.isFinite(placedAt) || placedAt < firstTime || placedAt >= endTime) return;
+
+        const index = visible.findIndex((candle, i) => {
+            const nextTime = visible[i + 1]
+                ? Number(visible[i + 1].time)
+                : Number(candle.time) + intervalMs;
+            return placedAt >= Number(candle.time) && placedAt < nextTime;
+        });
+        if (index < 0) return;
+
+        const x = index * slot + slot / 2;
+        const markerPrice = Number(order.referencePrice ?? order.price);
+        const markerY = Number.isFinite(markerPrice) ? y(markerPrice) : null;
+        const color = order.type === "buy" ? "#0ecb81" : "#f6465d";
+        const timeLabel = new Date(placedAt).toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+        const label = `${order.type === "buy" ? "MUA" : "BÁN"} ${timeLabel}`;
+        const labelIndex = labelCounts.get(index) || 0;
+        labelCounts.set(index, labelIndex + 1);
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = 0.8;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, chartHeight);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (markerY !== null && markerY >= 0 && markerY <= chartHeight) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, markerY, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.font = "9px Arial";
+        const textWidth = ctx.measureText(label).width;
+        const labelX = Math.min(Math.max(2, x + 4), chartWidth - textWidth - 6);
+        const labelY = 14 + labelIndex * 12;
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = "#050505";
+        ctx.fillRect(labelX - 2, labelY - 9, textWidth + 4, 12);
+        ctx.fillStyle = color;
+        ctx.fillText(label, labelX, labelY);
+        ctx.restore();
+    });
+}
+
+/* DRAW CHART */
+
+function drawChart() {
+    const rect = canvas.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const w = rect.width;
+    const h = rect.height;
+
+    ctx.fillStyle = "#050505";
+    ctx.fillRect(0, 0, w, h);
+
+    if (!candles.length) return;
+
+    const visible = candles.slice(-visibleCount);
+
+    const highest = Math.max(...visible.map(c => c.high));
+    const lowest = Math.min(...visible.map(c => c.low));
+
+    const padding = (highest - lowest) * 0.12 || highest * 0.001;
+
+    const max = highest + padding;
+    const min = lowest - padding;
+
+    const chartWidth = w - 70;
+    const chartHeight = h - 25;
+
+    const y = value =>
+        chartHeight -
+        ((value - min) / (max - min)) * chartHeight;
+
+    /* GRID */
+
+    ctx.strokeStyle = "#202328";
+    ctx.lineWidth = 1;
+
+    ctx.font = "10px Arial";
+    ctx.fillStyle = "#848e9c";
+
+    for (let i = 0; i <= 8; i++) {
+        const yy = i * chartHeight / 8;
+
+        ctx.beginPath();
+        ctx.moveTo(0, yy);
+        ctx.lineTo(w, yy);
+        ctx.stroke();
+
+        const price = max - (max - min) * i / 8;
+
+        ctx.fillText(
+            price.toLocaleString("en-US", {
+                maximumFractionDigits: 1
+            }),
+            chartWidth + 5,
+            yy - 3
+        );
+    }
+
+    for (let i = 0; i <= 8; i++) {
+        const xx = i * chartWidth / 8;
+
+        ctx.beginPath();
+        ctx.moveTo(xx, 0);
+        ctx.lineTo(xx, chartHeight);
+        ctx.stroke();
+    }
+
+    /* CANDLESTICKS */
+
+    const slot = chartWidth / visible.length;
+    const candleWidth = Math.max(
+        1,
+        Math.min(14, slot * 0.65)
+    );
+
+    visible.forEach((c, i) => {
+        const x = i * slot + slot / 2;
+
+        const color =
+            c.close >= c.open ? "#0ecb81" : "#f6465d";
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y(c.high));
+        ctx.lineTo(x, y(c.low));
+        ctx.stroke();
+
+        const top = y(Math.max(c.open, c.close));
+        const bottom = y(Math.min(c.open, c.close));
+
+        ctx.fillRect(
+            x - candleWidth / 2,
+            top,
+            candleWidth,
+            Math.max(1, bottom - top)
+        );
+    });
+
+    /* MOVING AVERAGE */
+
+    if (visible.length >= 7) {
+        ctx.beginPath();
+        ctx.strokeStyle = "#00c5c8";
+        ctx.lineWidth = 1.3;
+
+        visible.forEach((c, i) => {
+            const start = Math.max(0, i - 6);
+
+            const subset = visible.slice(start, i + 1);
+
+            const average = subset.reduce(
+                (sum, item) => sum + item.close,
+                0
+            ) / subset.length;
+
+            const x = i * slot + slot / 2;
+
+            if (i === 0) {
+                ctx.moveTo(x, y(average));
+            } else {
+                ctx.lineTo(x, y(average));
+            }
+        });
+
+        ctx.stroke();
+    }
+
+    drawOrderMarkers(visible, slot, chartWidth, chartHeight, y);
+
+    /* CURRENT PRICE */
+
+    if (currentPrice > 0) {
+        const currentY = y(currentPrice);
+
+        if (currentY >= 0 && currentY <= chartHeight) {
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = "#f0b90b";
+
+            ctx.beginPath();
+            ctx.moveTo(0, currentY);
+            ctx.lineTo(chartWidth, currentY);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = "#f0b90b";
+            ctx.fillRect(chartWidth, currentY - 9, 70, 18);
+
+            ctx.fillStyle = "#000";
+            ctx.font = "10px Arial";
+
+            ctx.fillText(
+                formatPrice(currentPrice),
+                chartWidth + 3,
+                currentY + 3
+            );
+        }
+    }
+}
+
+/* =================================
+   RESIZE
+================================= */
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(drawChart, 100);
+});
+
+/* =================================
+   KHỞI ĐỘNG
+================================= */
+
+// Đồng bộ tab lịch sử ban đầu
+historyMode = orders.some(order => order.status === "pending")
+    ? "pending"
+    : "filled";
+
+syncHistoryTabs();
+renderHistory();
+
+// Cập nhật số dư
+updateBalance();
+calculate();
+
+// Kết nối dữ liệu thị trường
+connectTickerSocket();
+connectDepthSocket();
+loadCandles();
+setInterval(processPendingOrders, 250);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Market</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MAIN */
+.container {
+    padding: 30px;
+}
+
+h2 {
+    margin-bottom: 25px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+    color: #aaa;
+}
+
+.menu .active {
+    color: white;
+    border-bottom: 2px solid white;
+    padding-bottom: 10px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #101010;
+}
+
+th {
+    color: #999;
+    text-align: left;
+    padding: 18px;
+    font-weight: normal;
+    border-bottom: 1px solid #333;
+}
+
+td {
+    padding: 20px 18px;
+    border-bottom: 1px solid #222;
+}
+
+tr:hover {
+    background: #1a1a1a;
+}
+
+/* COIN */
+.coin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.btc { background: #f7931a; }
+.eth { background: #627eea; }
+.usdt { background: #159b98; }
+.bnb { background: #e9b91a; color: black; }
+.sol { background: #9945ff; }
+
+.coin-name {
+    font-weight: bold;
+}
+
+.coin-full {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.green {
+    color: #00c982;
+}
+
+.red {
+    color: #ff3150;
+}
+
+button {
+    background: #00c982;
+    color: black;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00e69a;
+}
+
+/* REALTIME CHART */
+.chart-section {
+    margin-top: 45px;
+}
+
+.chart-section h2 {
+    margin-bottom: 10px;
+}
+
+.chart-description {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.chart-box {
+    background: #101010;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    border-bottom: 1px solid #292929;
+}
+
+.chart-title {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.chart-symbol {
+    color: #999;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.live-status {
+    color: #00c982;
+    font-size: 12px;
+}
+
+.live-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #00c982;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.chart-frame {
+    width: 100%;
+    height: 420px;
+    border: none;
+    display: block;
+}
+
+.chart-box:last-child {
+    grid-column: span 2;
+}
+
+.chart-box:last-child .chart-frame {
+    height: 450px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 800px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-box:last-child {
+        grid-column: span 1;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .table-box {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .chart-frame {
+        height: 350px;
+    }
+
+    .chart-box:last-child .chart-frame {
+        height: 350px;
+    }
+}
+</style>
+</head>
+<script>
+function buyCoin(coin) {
+    window.location.href = "trading.html?coin=" + coin;
+}
+</script>
+<body>
+
+<header>
+    <div class="logo">財 神 8888</div>
+
+    <nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="#">Thị trường</a>
+    <a href="trading.html">Giao dịch</a>
+    <a href="taisan.html">Tài sản</a>
+</nav>
+</header>
+
+<div class="container">
+
+    <h2>Thị trường tiền điện tử</h2>
+
+    <div class="menu">
+        <span class="active">Tất cả</span>
+        <span>Coin phổ biến</span>
+        <span>Spot</span>
+    </div>
+
+    <div class="table-box">
+    <table>
+
+        <thead>
+            <tr>
+                <th>Tên đồng coin</th>
+                <th>Giá hiện tại</th>
+                <th>Biến động 24h</th>
+                <th>Vốn hóa</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>
+                    <div class="coin">
+                        <div class="icon btc">₿</div>
+                        <div>
+                            <div class="coin-name">BTC</div>
+                            <div class="coin-full">Bitcoin</div>
+                        </div>
+                    </div>
+                </td>
+                <td>$45,710.10</td>
+                <td class="green">+4.41%</td>
+                <td>$1.20T</td>
+                <td><button onclick="buyCoin('BTC')">Mua</button></td>
+
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="coin">
+                        <div class="icon eth">♦</div>
+                        <div>
+                            <div class="coin-name">ETH</div>
+                            <div class="coin-full">Ethereum</div>
+                        </div>
+                    </div>
+                </td>
+                <td>$1,436.62</td>
+                <td class="green">+4.82%</td>
+                <td>$228.82B</td>
+               <td><button onclick="buyCoin('ETH')">Mua</button></td>
+
+
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="coin">
+                        <div class="icon usdt">₮</div>
+                        <div>
+                            <div class="coin-name">USDT</div>
+                            <div class="coin-full">Tether</div>
+                        </div>
+                    </div>
+                </td>
+                <td>$1.00</td>
+                <td class="red">-0.01%</td>
+                <td>$223.55B</td>
+               <td><button onclick="buyCoin('USDT')">Mua</button></td>
+
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="coin">
+                        <div class="icon bnb">◆</div>
+                        <div>
+                            <div class="coin-name">BNB</div>
+                            <div class="coin-full">Binance Coin</div>
+                        </div>
+                    </div>
+                </td>
+                <td>$436.20</td>
+                <td class="green">+2.20%</td>
+                <td>$74.77B</td>
+                <td><button onclick="buyCoin('BNB')">Mua</button></td>
+
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="coin">
+                        <div class="icon sol">S</div>
+                        <div>
+                            <div class="coin-name">SOL</div>
+                            <div class="coin-full">Solana</div>
+                        </div>
+                    </div>
+                </td>
+                <td>$185.20</td>
+                <td class="green">+5.30%</td>
+                <td>$110.50B</td>
+                <td><button onclick="buyCoin('SOL')">Mua</button></td>
+
+            </tr>
+
+        </tbody>
+    </table>
+    </div>
+
+    <!-- REALTIME TRADING CHARTS -->
+    <section class="chart-section">
+
+        <h2>Biểu đồ giao dịch thời gian thực</h2>
+
+        <p class="chart-description">
+            Theo dõi giá và biến động thị trường của 3 đồng coin phổ biến.
+        </p>
+
+        <div class="chart-grid">
+
+            <!-- BITCOIN -->
+            <div class="chart-box">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">₿ Bitcoin</div>
+                        <div class="chart-symbol">BTC / USDT</div>
+                    </div>
+                    <span class="live-status">Live</span>
+                </div>
+
+                <iframe
+                    class="chart-frame"
+                    src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=1&theme=dark&style=1&locale=vi&hide_top_toolbar=false&hide_legend=false&allow_symbol_change=true&save_image=false&calendar=false&hide_volume=false"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- ETHEREUM -->
+            <div class="chart-box">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">♦ Ethereum</div>
+                        <div class="chart-symbol">ETH / USDT</div>
+                    </div>
+                    <span class="live-status">Live</span>
+                </div>
+
+                <iframe
+                    class="chart-frame"
+                    src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3AETHUSDT&interval=1&theme=dark&style=1&locale=vi&hide_top_toolbar=false&hide_legend=false&allow_symbol_change=true&save_image=false&calendar=false&hide_volume=false"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- SOLANA -->
+            <div class="chart-box">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">◎ Solana</div>
+                        <div class="chart-symbol">SOL / USDT</div>
+                    </div>
+                    <span class="live-status">Live</span>
+                </div>
+
+                <iframe
+                    class="chart-frame"
+                    src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ASOLUSDT&interval=1&theme=dark&style=1&locale=vi&hide_top_toolbar=false&hide_legend=false&allow_symbol_change=true&save_image=false&calendar=false&hide_volume=false"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

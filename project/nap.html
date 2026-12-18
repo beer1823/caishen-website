@@ -1,0 +1,537 @@
+HTML
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財 神 8888 - Nạp USDT</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #0ecb81;
+    --red: #f6465d;
+    --yellow: #f0b90b;
+    --border: #25282d;
+    --muted: #848e9c;
+    --panel: #11151b;
+    --input: #202328;
+}
+
+body {
+    background: #000;
+    color: #eaecef;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+header {
+    height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    background: #25282d;
+    padding: 10px 17px;
+    border-radius: 6px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.title {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.panel h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.label {
+    color: #aaa;
+    margin: 18px 0 9px;
+}
+
+.networks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.network {
+    background: #202328;
+    border: 1px solid #353a40;
+    border-radius: 7px;
+    padding: 15px 5px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+}
+
+.network.active {
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    background: #29251a;
+}
+
+.network strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.network small {
+    color: var(--muted);
+}
+
+.address {
+    background: var(--input);
+    padding: 13px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.address code {
+    flex: 1;
+    overflow-wrap: anywhere;
+    color: var(--green);
+    font-size: 12px;
+}
+
+.copy {
+    border: 0;
+    background: var(--yellow);
+    color: black;
+    padding: 9px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.warning {
+    background: #302713;
+    border: 1px solid #66501c;
+    color: #e7c46b;
+    padding: 13px;
+    border-radius: 7px;
+    margin-top: 17px;
+    line-height: 21px;
+}
+
+.qr {
+    text-align: center;
+}
+
+.qr img {
+    width: 190px;
+    height: 190px;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    margin: 10px auto 15px;
+}
+
+.amount {
+    width: 100%;
+    height: 43px;
+    border: 1px solid #353a40;
+    background: var(--input);
+    color: white;
+    border-radius: 7px;
+    padding: 0 12px;
+    outline: none;
+}
+
+.amount:focus {
+    border-color: var(--yellow);
+}
+
+.submit {
+    width: 100%;
+    height: 43px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--yellow);
+    color: black;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.submit:hover {
+    opacity: .85;
+}
+
+.info {
+    color: var(--muted);
+    line-height: 25px;
+    margin-top: 15px;
+}
+
+.info b {
+    color: white;
+}
+
+.history {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.status {
+    color: #e7b84b;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px;
+}
+
+@media(max-width:700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin-top: 22px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">◼ 財 神 8888</div>
+    <a href="taisan.html" class="back">← Tài sản</a>
+</header>
+
+<div class="container">
+
+    <h2 class="title">Nạp USDT</h2>
+    <p class="subtitle">
+        Nạp tài sản USDT vào tài khoản của bạn
+    </p>
+
+    <div class="layout">
+
+        <div>
+
+            <div class="panel">
+
+                <h3>1. Chọn mạng lưới</h3>
+
+                <div class="networks">
+
+                    <button class="network active"
+                            data-network="TRC20">
+                        <strong>TRC20</strong>
+                        <small>TRON Network</small>
+                    </button>
+
+                    <button class="network"
+                            data-network="ERC20">
+                        <strong>ERC20</strong>
+                        <small>Ethereum</small>
+                    </button>
+
+                    <button class="network"
+                            data-network="BEP20">
+                        <strong>BEP20</strong>
+                        <small>BSC Network</small>
+                    </button>
+
+                </div>
+
+                <div class="label">Địa chỉ nạp USDT</div>
+
+                <div class="address">
+                    <code id="walletAddress">
+                        TEnRhgcmy1b7j2m1RRsLNKCijRFtKkqJsa
+                    </code>
+
+                    <button class="copy" id="copyButton">
+                        Sao chép
+                    </button>
+                </div>
+
+                <div class="warning">
+                    ⚠️ Chỉ gửi USDT qua đúng mạng lưới đã chọn.
+                    Gửi sai mạng có thể dẫn đến mất tài sản.
+                    Vui lòng kiểm tra địa chỉ trước khi chuyển.
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>2. Thông tin nạp tiền</h3>
+
+                <div class="label">Số lượng USDT muốn nạp</div>
+
+                <input
+                    class="amount"
+                    id="depositAmount"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Nhập số lượng USDT"
+                >
+
+                <div class="info">
+                    <div>Loại tài sản: <b>USDT</b></div>
+                    <div>Mạng lưới: <b id="selectedNetwork">TRC20</b></div>
+                    <div>Phí mạng: <b>Phụ thuộc mạng blockchain</b></div>
+                    <div>Trạng thái: <b>Chờ xác nhận giao dịch</b></div>
+                </div>
+
+                <button class="submit" id="confirmButton">
+                    Xác nhận thông tin nạp
+                </button>
+
+                <p class="info">
+                    Đây là giao diện mô phỏng. Giao dịch chỉ được
+                    xác nhận khi hệ thống backend kiểm tra được
+                    giao dịch blockchain hợp lệ.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="panel qr">
+
+                <h3>Quét mã QR để nạp</h3>
+
+                <img id="qrImage"
+                     alt="QR nạp USDT"
+                     src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=USDT-DEMO">
+
+                <p style="color:#aaa;line-height:22px">
+                    Quét mã QR bằng ví tiền điện tử của bạn.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Lưu ý khi nạp</h3>
+
+                <div class="info">
+                    - Chọn đúng mạng USDT.<br>
+                    - Kiểm tra địa chỉ ví nhận.<br>
+                    - Không gửi tài sản khác USDT.<br>
+                    - Chờ blockchain xác nhận.<br>
+                    - Không chia sẻ thông tin bảo mật.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel history">
+
+        <h3>Lịch sử nạp tiền</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Tài sản</th>
+                    <th>Mạng</th>
+                    <th>Số lượng</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody id="depositHistory">
+                <tr>
+                    <td colspan="5" class="empty">
+                        Chưa có giao dịch nạp tiền
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+// CẤU HÌNH ĐỊA CHỈ VÍ
+// Thay bằng địa chỉ ví thực tế của bạn.
+// Không sử dụng địa chỉ mẫu để nhận tiền.
+
+const wallets = {
+    TRC20: "",
+    ERC20: "",
+    BEP20: ""
+};
+
+let selectedNetwork = "TRC20";
+
+const $ = id => document.getElementById(id);
+
+// Chọn mạng
+
+document.querySelectorAll(".network").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".network")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedNetwork = button.dataset.network;
+
+        updateWallet();
+
+    });
+
+});
+
+// Cập nhật ví và QR
+
+function updateWallet() {
+
+    const address = wallets[selectedNetwork];
+
+    $("selectedNetwork").innerText = selectedNetwork;
+
+    $("walletAddress").innerText =
+        address || "TEnRhgcmy1b7j2m1RRsLNKCijRFtKkqJsa";
+
+    const qrData = address || "WALLET_NOT_CONFIGURED";
+
+    $("qrImage").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+        encodeURIComponent(qrData);
+
+}
+
+updateWallet();
+
+// Sao chép địa chỉ
+
+$("copyButton").addEventListener("click", async () => {
+
+    const address = wallets[selectedNetwork];
+
+    if (!address) {
+        alert("Chưa cấu hình địa chỉ ví!");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(address);
+        alert("Đã sao chép địa chỉ ví!");
+    } catch {
+        alert("Không thể sao chép. Vui lòng sao chép thủ công.");
+    }
+
+});
+
+// Xác nhận thông tin nạp
+
+$("confirmButton").addEventListener("click", () => {
+
+    const amount = Number($("depositAmount").value);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Vui lòng nhập số lượng USDT hợp lệ!");
+        return;
+    }
+
+    const address = wallets[selectedNetwork];
+
+    if (!address) {
+        alert("Địa chỉ ví chưa được cấu hình!");
+        return;
+    }
+
+    alert(
+        "Thông tin nạp tiền:\n\n" +
+        "Tài sản: USDT\n" +
+        "Mạng: " + selectedNetwork + "\n" +
+        "Số lượng: " + amount.toFixed(2) + " USDT\n\n" +
+        "Vui lòng chuyển tiền đến địa chỉ ví hiển thị và chờ hệ thống xác nhận giao dịch."
+    );
+
+});
+
+</script>
+
+</body>
+</html>
